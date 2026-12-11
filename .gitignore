@@ -1,0 +1,54 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+*.zip
+*.rar
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Segredos e configuracoes privadas
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+
+# Dependencias e ficheiros temporarios
+node_modules/
+**/node_modules/
+*.log
+.DS_Store
+
+# Backups e dados locais
+BACKUP*/
+**/BACKUP*/
+BACKUP_*.json
+BACKUP_*.sql
+*.zip
+*.rar
+
+# Ficheiros enviados localmente
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Credenciais e certificados
+*.pem
+*.key
+*.p12
+*.pfx
+
+DIAGNOSTICO_COMPLETO.txt
+
+# Permitir ficheiros de exemplo sem credenciais
+!**/.env.example
+
+# Diagnosticos locais - nao publicar
+diagnostico-mysql.js
+backend/diagnostico-mysql-temporario.js
+DIAGNOSTICO_*.txt
+
+# Ficheiros locais de configuracao
+*.local

@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="pt-MZ">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galeria de Imagens | CONNECTION MOZAMBIQUE</title>
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="../css/main.css">
+
+  <style>
+    :root {
+      --admin-sidebar: #102A43;
+      --admin-primary: #1473A5;
+    }
+
+    body {
+      background: #f4f6f9;
+      min-height: 100vh;
+    }
+
+    .admin-sidebar {
+      background: var(--admin-sidebar);
+      min-height: 100vh;
+      color: #fff;
+      width: 260px;
+      position: fixed;
+      left: 0;
+      top: 0;
+      z-index: 100;
+    }
+
+    .admin-sidebar .nav-link {
+      color: rgba(255,255,255,.8);
+      border-radius: 8px;
+      margin: 2px 12px;
+      padding: .6rem 1rem;
+    }
+
+    .admin-sidebar .nav-link:hover,
+    .admin-sidebar .nav-link.active {
+      background: rgba(255,255,255,.12);
+      color: #fff;
+    }
+
+    .admin-sidebar .nav-link i {
+      width: 24px;
+    }
+
+    .admin-main {
+      margin-left: 260px;
+      padding: 1.5rem 2rem;
+    }
+
+    .admin-topbar {
+      background: #fff;
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      margin-bottom: 1.5rem;
+    }
+
+    .admin-nav .nav-group-toggle {
+      width: calc(100% - 24px);
+      margin: 2px 12px;
+      text-align: left;
+      background: transparent;
+      border: 0;
+      color: rgba(255,255,255,.85);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-radius: 8px;
+      padding: .55rem 1rem;
+      font-size: .92rem;
+      cursor: pointer;
+    }
+
+    .admin-nav .nav-group-toggle:hover {
+      background: rgba(255,255,255,.1);
+      color: #fff;
+    }
+
+    .nav-group-items.collapsed {
+      display: none;
+    }
+
+    .nav-group-items .nav-link {
+      font-size: .88rem;
+      padding-left: 1.4rem;
+    }
+
+    .gallery-toolbar {
+      background: #fff;
+      padding: 1rem;
+      border-radius: 12px;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 2px 8px rgba(0,0,0,.04);
+    }
+
+    .img-card {
+      background: #fff;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,.06);
+      height: 100%;
+      transition: transform .18s, box-shadow .18s;
+    }
+
+    .img-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 18px rgba(0,0,0,.12);
+    }
+
+    .img-preview {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      display: block;
+      background: #e9eef2;
+      cursor: zoom-in;
+    }
+
+    .img-caption {
+      padding: .75rem;
+    }
+
+    .img-name {
+      font-size: .82rem;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+      min-height: 38px;
+    }
+
+    .img-path {
+      display: block;
+      font-size: .72rem;
+      overflow-wrap: anywhere;
+      color: #1473A5;
+      margin: .4rem 0;
+    }
+
+    .gallery-empty {
+      background: #fff;
+      border-radius: 12px;
+      padding: 3rem 1rem;
+      text-align: center;
+    }
+
+    #previewDialog {
+      border: 0;
+      border-radius: 14px;
+      padding: 0;
+      width: min(900px, 94vw);
+      max-width: 94vw;
+      box-shadow: 0 15px 60px rgba(0,0,0,.3);
+    }
+
+    #previewDialog::backdrop {
+      background: rgba(0,0,0,.75);
+    }
+
+    .preview-image {
+      width: 100%;
+      max-height: 72vh;
+      object-fit: contain;
+      background: #101820;
+    }
+
+    @media (max-width: 991.98px) {
+      .admin-sidebar {
+        width: 100%;
+        min-height: auto;
+        position: relative;
+      }
+
+      .admin-main {
+        margin-left: 0;
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="d-flex flex-column flex-lg-row">
+
+  <aside class="admin-sidebar py-3">
+    <div class="px-3 mb-3 d-flex align-items-center gap-2">
+      <img src="../public/logo.png" alt="Logo" height="34" onerror="this.style.display='none'">
+      <span class="fw-bold">Admin CM</span>
+    </div>
+
+    <nav class="nav flex-column admin-nav">
+      <a class="nav-link" href="dashboard.html">
+        <i class="bi bi-speedometer2"></i> Dashboard
+      </a>
+
+      <div class="nav-group">
+        <button class="nav-link nav-group-toggle" type="button"
+                data-group="conteudo" aria-expanded="true">
+          <span><i class="bi bi-collection"></i> Conteúdo</span>
+          <i class="bi bi-chevron-down"></i>
+        </button>
+
+        <div class="nav-group-items" data-group-panel="conteudo">
+          <a class="nav-link" href="conteudos.html">
+            <i class="bi bi-folder2-open"></i> Gestão de conteúdos
+          </a>
+          <a class="nav-link" href="servicos.html">
+            <i class="bi bi-gear"></i> Serviços
+          </a>
+          <a class="nav-link" href="slider.html">
+            <i class="bi bi-images"></i> Slider / Hero
+          </a>
+          <a class="nav-link active" href="imagens.html">
+            <i class="bi bi-image"></i> Imagens
+          </a>
+          <a class="nav-link" href="textos.html">
+            <i class="bi bi-fonts"></i> Textos
+          </a>
+        </div>
+      </div>
+
+      <div class="nav-group">
+        <button class="nav-link nav-group-toggle" type="button"
+                data-group="operacao" aria-expanded="true">
+          <span><i class="bi bi-activity"></i> Operação</span>
+          <i class="bi bi-chevron-down"></i>
+        </button>
+
+        <div class="nav-group-items" data-group-panel="operacao">
+          <a class="nav-link" href="orcamentos.html">
+            <i class="bi bi-file-earmark-text"></i> Orçamentos
+          </a>
+          <a class="nav-link" href="atividade.html">
+            <i class="bi bi-graph-up"></i> Atividade / Visitas
+          </a>
+          <a class="nav-link" href="utilizadores.html">
+            <i class="bi bi-people"></i> Utilizadores
+          </a>
+        </div>
+      </div>
+
+      <hr class="border-secondary mx-3 my-2">
+
+      <a class="nav-link" href="../index.html" target="_blank">
+        <i class="bi bi-box-arrow-up-right"></i> Ver Site
+      </a>
+
+      <a class="nav-link" href="#" id="btnLogout">
+        <i class="bi bi-box-arrow-left"></i> Sair
+      </a>
+    </nav>
+  </aside>
+
+  <main class="admin-main flex-grow-1">
+
+    <div class="admin-topbar d-flex justify-content-between align-items-center flex-wrap gap-3">
+      <div>
+        <h1 class="h4 mb-1">Galeria de Imagens</h1>
+        <small class="text-muted">
+          Biblioteca de imagens da CONNECTION MOZAMBIQUE
+        </small>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge text-bg-primary fs-6" id="imageCount">0 imagens</span>
+        <button class="btn btn-outline-primary btn-sm" id="btnRefresh" type="button">
+          <i class="bi bi-arrow-clockwise"></i> Actualizar
+        </button>
+      </div>
+    </div>
+
+    <div class="alert alert-info">
+      <i class="bi bi-info-circle"></i>
+      Seleccione uma imagem para visualizar em tamanho ampliado ou copie o respectivo caminho para utilizar nos Serviços, Slider e conteúdos do website.
+      <br><br>
+      <strong>Como adicionar imagens:</strong>
+      <br>
+      1. Coloque os novos ficheiros na pasta <strong>public/</strong>.
+      <br>
+      2. Execute novamente a sincronização da lista <strong>AVAILABLE_IMAGES</strong> em <strong>admin/js/admin-common.js</strong>.
+      <br>
+      3. Actualize a galeria para visualizar as novas imagens.
+</div>
+
+    <div class="gallery-toolbar">
+      <div class="row align-items-center g-3">
+        <div class="col-md-8">
+          <label for="searchImg" class="form-label small fw-semibold">
+            Pesquisar imagens
+          </label>
+          <div class="input-group">
+            <span class="input-group-text"><i class="bi bi-search"></i></span>
+            <input type="search" class="form-control" id="searchImg"
+                   placeholder="Pesquisar pelo nome do ficheiro...">
+          </div>
+        </div>
+
+        <div class="col-md-4 text-md-end">
+          <small class="text-muted" id="searchStatus">
+            A carregar galeria...
+          </small>
+        </div>
+      </div>
+    </div>
+
+    <div class="row g-3" id="gallery"></div>
+
+    <div class="gallery-empty d-none" id="emptyGallery">
+      <i class="bi bi-images fs-1 text-secondary"></i>
+      <h5 class="mt-3">Nenhuma imagem encontrada</h5>
+      <p class="text-muted mb-0">
+        Experimente alterar os termos de pesquisa.
+      </p>
+    </div>
+
+  </main>
+</div>
+
+<dialog id="previewDialog">
+  <div class="d-flex justify-content-between align-items-center p-3">
+    <strong id="previewName">Pré-visualização</strong>
+    <button type="button" class="btn-close" id="closePreview"
+            aria-label="Fechar"></button>
+  </div>
+
+  <img src="" alt="" class="preview-image" id="previewImage">
+
+  <div class="p-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+    <code id="previewPath" class="small"></code>
+    <button class="btn btn-primary btn-sm" id="copyPreviewPath" type="button">
+      <i class="bi bi-clipboard"></i> Copiar caminho
+    </button>
+  </div>
+</dialog>
+
+<script src="js/admin-common.js"></script>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+  if (!requireAuth()) return;
+
+  document.getElementById('btnLogout').addEventListener('click', function (e) {
+    e.preventDefault();
+    logout();
+  });
+
+  document.querySelectorAll('.nav-group-toggle').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var open = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', open ? 'false' : 'true');
+
+      var panel = document.querySelector(
+        '[data-group-panel="' + btn.getAttribute('data-group') + '"]'
+      );
+
+      if (panel) panel.classList.toggle('collapsed', open);
+    });
+  });
+
+  var gallery = document.getElementById('gallery');
+  var search = document.getElementById('searchImg');
+  var count = document.getElementById('imageCount');
+  var status = document.getElementById('searchStatus');
+  var empty = document.getElementById('emptyGallery');
+
+  var dialog = document.getElementById('previewDialog');
+  var previewImage = document.getElementById('previewImage');
+  var previewName = document.getElementById('previewName');
+  var previewPath = document.getElementById('previewPath');
+
+  var imagens = Array.isArray(window.AVAILABLE_IMAGES)
+    ? window.AVAILABLE_IMAGES
+    : [];
+
+  function caminhoImagem(nome) {
+    return './public/' + nome;
+  }
+
+  function copiarTexto(texto) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(texto);
+    }
+
+    return new Promise(function (resolve, reject) {
+      var campo = document.createElement('textarea');
+      campo.value = texto;
+      campo.style.position = 'fixed';
+      campo.style.opacity = '0';
+      document.body.appendChild(campo);
+      campo.select();
+
+      var sucesso = document.execCommand('copy');
+      campo.remove();
+
+      if (sucesso) resolve();
+      else reject(new Error('Não foi possível copiar o caminho.'));
+    });
+  }
+
+  function criarCartao(nome) {
+    var coluna = document.createElement('div');
+    coluna.className = 'col-6 col-md-4 col-lg-3 col-xl-2';
+
+    var cartao = document.createElement('div');
+    cartao.className = 'img-card';
+
+    var imagem = document.createElement('img');
+    imagem.className = 'img-preview';
+    imagem.src = '../public/' + encodeURIComponent(nome);
+    imagem.alt = nome;
+    imagem.loading = 'lazy';
+    imagem.title = 'Clique para pré-visualizar';
+
+    imagem.addEventListener('click', function () {
+      abrirPrevisualizacao(nome);
+    });
+
+    imagem.addEventListener('error', function () {
+      coluna.remove();
+      actualizarContagem();
+    });
+
+    var legenda = document.createElement('div');
+    legenda.className = 'img-caption';
+
+    var titulo = document.createElement('div');
+    titulo.className = 'img-name';
+    titulo.textContent = nome;
+
+    var caminho = document.createElement('code');
+    caminho.className = 'img-path';
+    caminho.textContent = caminhoImagem(nome);
+
+    var botoes = document.createElement('div');
+    botoes.className = 'd-flex gap-1';
+
+    var btnPreview = document.createElement('button');
+    btnPreview.type = 'button';
+    btnPreview.className = 'btn btn-outline-secondary btn-sm flex-fill';
+    btnPreview.innerHTML = '<i class="bi bi-eye"></i> Ver';
+    btnPreview.addEventListener('click', function () {
+      abrirPrevisualizacao(nome);
+    });
+
+    var btnCopy = document.createElement('button');
+    btnCopy.type = 'button';
+    btnCopy.className = 'btn btn-outline-primary btn-sm flex-fill';
+    btnCopy.innerHTML = '<i class="bi bi-clipboard"></i> Copiar';
+
+    btnCopy.addEventListener('click', async function () {
+      try {
+        await copiarTexto(caminhoImagem(nome));
+        btnCopy.innerHTML = '<i class="bi bi-check2"></i> Copiado';
+        setTimeout(function () {
+          btnCopy.innerHTML = '<i class="bi bi-clipboard"></i> Copiar';
+        }, 1400);
+      } catch (erro) {
+        alert('Não foi possível copiar. Caminho: ' + caminhoImagem(nome));
+      }
+    });
+
+    legenda.appendChild(titulo);
+    legenda.appendChild(caminho);
+    botoes.appendChild(btnPreview);
+    botoes.appendChild(btnCopy);
+    legenda.appendChild(botoes);
+
+    cartao.appendChild(imagem);
+    cartao.appendChild(legenda);
+    coluna.appendChild(cartao);
+
+    return coluna;
+  }
+
+  function actualizarContagem() {
+    var visiveis = gallery.querySelectorAll('.img-card').length;
+    count.textContent = visiveis + ' imagens';
+  }
+
+  function renderizar(lista) {
+    gallery.replaceChildren();
+
+    lista.forEach(function (nome) {
+      gallery.appendChild(criarCartao(nome));
+    });
+
+    actualizarContagem();
+
+    status.textContent = lista.length + ' ficheiros na lista';
+
+    empty.classList.toggle('d-none', lista.length !== 0);
+  }
+
+  function filtrar() {
+    var termo = search.value.trim().toLocaleLowerCase('pt');
+
+    var filtradas = imagens.filter(function (nome) {
+      return nome.toLocaleLowerCase('pt').includes(termo);
+    });
+
+    renderizar(filtradas);
+  }
+
+  function abrirPrevisualizacao(nome) {
+    previewName.textContent = nome;
+    previewPath.textContent = caminhoImagem(nome);
+    previewImage.src = '../public/' + encodeURIComponent(nome);
+    previewImage.alt = nome;
+
+    if (typeof dialog.showModal === 'function') {
+      dialog.showModal();
+    } else {
+      window.open(previewImage.src, '_blank');
+    }
+  }
+
+  search.addEventListener('input', filtrar);
+
+  document.getElementById('btnRefresh').addEventListener('click', function () {
+    search.value = '';
+    renderizar(imagens);
+  });
+
+  document.getElementById('closePreview').addEventListener('click', function () {
+    dialog.close();
+  });
+
+  dialog.addEventListener('click', function (e) {
+    if (e.target === dialog) dialog.close();
+  });
+
+  document.getElementById('copyPreviewPath').addEventListener('click', async function () {
+    try {
+      await copiarTexto(previewPath.textContent);
+      this.innerHTML = '<i class="bi bi-check2"></i> Copiado';
+      var botao = this;
+
+      setTimeout(function () {
+        botao.innerHTML = '<i class="bi bi-clipboard"></i> Copiar caminho';
+      }, 1400);
+    } catch (erro) {
+      alert('Não foi possível copiar o caminho.');
+    }
+  });
+
+  renderizar(imagens);
+});
+</script>
+
+</body>
+</html>

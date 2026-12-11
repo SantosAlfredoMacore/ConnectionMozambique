@@ -1,0 +1,19 @@
+CHECKLIST DE PUBLICACAO - CONNECTION MOZAMBIQUE
+
+[ ] Fazer backup da base de dados actual.
+[ ] Rever database/schema.sql; importar apenas numa base de dados vazia. Não executar sobre a base de dados de produção existente.
+[ ] Configurar backend/.env com MySQL e JWT_SECRET forte.
+[ ] Criar primeiro administrador com npm run admin:init.
+[ ] Executar API e confirmar /api/health.
+[ ] Testar formulário de orçamento e contacto; confirmar registos no MySQL.
+[ ] Testar login administrativo e gestão de utilizadores com perfil admin.
+[ ] Publicar frontend/site no Vercel a partir da raiz do pacote.
+[ ] Associar connectionmozambique.com e www.connectionmozambique.com.
+[ ] Associar admin.connectionmozambique.com e testar regra host-based do vercel.json.
+[ ] Publicar backend Node numa plataforma com acesso ao MySQL.
+[ ] Associar api.connectionmozambique.com ao backend.
+[ ] Configurar CORS_ORIGINS com os domínios HTTPS definitivos.
+[ ] Testar login, notificações, orçamentos, contactos, visitas e dashboard em produção.
+[ ] Activar HTTPS, backups automáticos e monitorização.
+
+NOTA: A geração deste pacote não publica domínios nem cria DNS/servidor MySQL.
